@@ -9,7 +9,7 @@
         x-transition:leave="transition ease-in duration-200"
         x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
         x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-        class="fixed bottom-4 left-4 right-4 z-[9999] mx-auto w-full max-w-lg rounded-2xl border border-white/10 bg-[#161618]/95 p-6 shadow-2xl backdrop-blur-md sm:left-6 sm:right-auto sm:mx-0">
+        class="fixed bottom-4 left-4 right-4 z-[9999] mx-auto w-full max-w-lg max-[700px]:bottom-0 max-[700px]:left-0 max-[700px]:right-0 max-[700px]:w-full max-[700px]:max-w-none max-[700px]:rounded-none max-[700px]:border-x-0 max-[700px]:border-b-0 rounded-2xl border border-white/10 bg-[#161618]/95 p-6 shadow-2xl backdrop-blur-md sm:left-6 sm:right-auto sm:mx-0">
         
         <div class="flex flex-col gap-4">
             <!-- Cabeçalho -->
@@ -34,7 +34,7 @@
             </div>
 
             <!-- Botões -->
-            <div class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:justify-end">
+            <div class="max-[700px]:flex max-[700px]:flex-col grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:justify-end">
                 <button 
                     type="button" 
                     @click="openModal()" 

@@ -16,14 +16,20 @@
     <link rel="preload" as="image" href="{{ asset('images/hero-portrait.png') }}">
     @vite(['resources/css/app.css'])
     <style>
-        [data-animate] {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
+        @media (max-width: 767px) {
+            [data-animate] { transform: translateY(20px); }
+            [data-animate="up"] { transform: translateY(20px); }
+            [data-animate="left"] { transform: translateY(20px); }
+            [data-animate="right"] { transform: translateY(20px); }
         }
-        [data-animate="up"] { transform: translateY(40px); }
-        [data-animate="left"] { transform: translateX(-50px); }
-        [data-animate="right"] { transform: translateX(50px); }
+
+        @media (min-width: 768px) {
+            [data-animate] { transform: translateY(40px); }
+            [data-animate="up"] { transform: translateY(40px); }
+            [data-animate="left"] { transform: translateX(-50px); }
+            [data-animate="right"] { transform: translateX(50px); }
+        }
+
         [data-animate].is-visible {
             opacity: 1;
             transform: translate3d(0, 0, 0);
@@ -95,8 +101,8 @@
         <section id="inicio" class="relative min-h-screen pt-32 pb-20 md:pt-40 overflow-hidden bg-[#111111]">
             <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#2a2315] via-[#111111] to-[#111111] opacity-60 pointer-events-none" aria-hidden="true"></div>
 
-            <div class="container mx-auto px-4 md:px-8 h-full flex flex-col md:flex-row items-center relative z-10">
-                <div class="md:w-1/2 mb-16 md:mb-0 z-20 md:pr-10" data-animate>
+            <div class="container mx-auto px-4 md:px-8 h-full flex flex-col lg:flex-row items-center relative z-10">
+                <div class="md:w-full lg:w-1/2 mb-16 md:mb-0 z-20 md:pr-10" data-animate>
                     <div class="inline-flex items-center gap-2 px-4 py-1.5 border border-[#C5A059]/40 bg-[#C5A059]/10 rounded-full text-xs font-bold uppercase tracking-widest text-[#C5A059] mb-8">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#C5A059]"></span>
                         Especialista em INSS
@@ -111,7 +117,7 @@
 
                     <div class="space-y-3 text-gray-400 text-sm md:text-base mb-8 max-w-xl leading-relaxed">
                         <p>
-                            Dra. Rosângela G. Campos é especialista em Direito Previdenciário com mais de 7 anos de atuação exclusiva, dedicada integralmente a defender seus clientes em todas as frentes, administrativa e judicialmente na área previdenciária.
+                            Dra. Rosângela G. Campos é especialista em Direito Previdenciário com mais de 10 anos de atuação exclusiva, dedicada integralmente a defender seus clientes em todas as frentes, administrativa e judicialmente na área previdenciária.
                         </p>
                         <p>
                             Com três especializações na área e nota 5,0 ★ no Google, é referência em aposentadorias, revisão de benefícios e recuperação de direitos negados, tanto junto ao INSS quanto na Justiça Federal.
@@ -157,7 +163,7 @@
                         </a>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-4 mt-10 pt-6 border-t border-white/10">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 mt-10 pt-6 border-t border-white/10 text-center sm:text-left">
                         <div>
                             <p class="text-[#C5A059] font-serif text-3xl font-bold mb-1">10+</p>
                             <p class="text-gray-500 text-xs font-bold tracking-wider uppercase leading-snug">
@@ -183,7 +189,7 @@
                     </div>
                 </div>
 
-                <div class="md:w-1/2 flex justify-center md:justify-end items-center relative w-full h-full" data-animate data-delay="150">
+                <div class="md:w-full lg:w-1/2 flex justify-center md:justify-end items-center relative w-full h-full" data-animate data-delay="150">
                     <div class="relative w-full max-w-[600px] h-[500px] md:h-[600px] lg:h-[700px] flex items-end">
                         <div class="relative w-full h-full flex justify-center items-end">
                             <img src="{{ asset('images/hero-portrait.png') }}" alt="Doutora Rosângela G. Campos" class="w-[90%] max-h-full object-contain object-bottom drop-shadow-2xl relative z-10">
@@ -229,7 +235,7 @@
             ];
         @endphp
 
-        <section id="servicos" class="py-24 bg-[#161618] relative border-t border-white/5">
+        <section id="servicos" class="py-24 bg-[#161618] relative border-t border-white/5 overflow-hidden">
             <div class="container mx-auto px-4 md:px-8">
                 <div class="mb-12 text-center" data-animate>
                     <span class="block text-[#C5A059] font-bold tracking-widest text-xs md:text-sm mb-3 uppercase">Especialidades</span>
@@ -285,7 +291,7 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="bg-[#181A1F] rounded-2xl p-8 md:p-10 relative overflow-hidden group border border-white/5 hover:border-[#C5A059]/30 transition-colors" data-animate>
                         <div class="absolute top-6 right-6 font-serif text-6xl md:text-7xl font-bold text-white/[0.03] pointer-events-none group-hover:text-[#C5A059]/10 transition-colors">01</div>
                         <div class="w-14 h-14 rounded-xl border border-[#C5A059]/30 bg-[#C5A059]/10 flex items-center justify-center text-[#C5A059] mb-8">
@@ -297,7 +303,7 @@
                         <h3 class="text-2xl font-serif font-bold text-white mb-6 leading-tight">Experiência e Resultados</h3>
                         <div class="w-8 h-[2px] bg-[#C5A059] mb-6"></div>
                         <p class="text-gray-400 leading-relaxed text-sm">
-                            Mais de 7 anos de atuação exclusiva em Direito Previdenciário. Referência em aposentadorias e revisões em Ponta Grossa e região.
+                            Mais de 10 anos de atuação exclusiva em Direito Previdenciário. Referência em aposentadorias e revisões em Ponta Grossa e região.
                         </p>
                     </div>
 
@@ -328,7 +334,7 @@
                         <h3 class="text-2xl font-serif font-bold text-white mb-6 leading-tight">Excelência Comprovada</h3>
                         <div class="w-8 h-[2px] bg-[#C5A059] mb-6"></div>
                         <p class="text-gray-400 leading-relaxed text-sm">
-                            Avaliada com nota 5,0 ⭐ por mais de 250 clientes. Atendimento presencial em Ponta Grossa, Piraí do Sul e outras localidades.
+                            Avaliada com nota 5,0 ⭐ por mais de 250 avaliações. Atendimento presencial em Ponta Grossa, Piraí do Sul e outras localidades.
                         </p>
                     </div>
                 </div>
@@ -356,7 +362,7 @@
             </div>
         </section>
 
-        <section id="sobre" class="py-24 bg-[#161618] border-t border-white/5">
+        <section id="sobre" class="py-24 bg-[#161618] border-t border-white/5 overflow-hidden">
             <div class="container mx-auto px-4 md:px-8">
                 <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
                     <div class="lg:w-1/2 flex justify-center" data-animate="left">
@@ -636,7 +642,7 @@
             ];
         @endphp
 
-        <section id="faq" class="py-24 bg-[#111111] border-t border-white/5">
+        <section id="faq" class="py-24 bg-[#111111] border-t border-white/5 overflow-hidden">
             <div class="container mx-auto px-4 md:px-8 max-w-4xl">
                 <div class="mb-12 text-center" data-animate>
                     <span class="block text-[#C5A059] font-bold tracking-widest text-xs md:text-sm mb-3 uppercase">Dúvidas Frequentes</span>
@@ -690,7 +696,7 @@
             </div>
         </section>
 
-        <section id="contato" class="py-24 bg-[#0a0a0a] border-t border-white/5">
+        <section id="contato" class="py-24 bg-[#0a0a0a] border-t border-white/5 overflow-hidden">
             <div class="container mx-auto px-4 md:px-8">
                 <div class="flex flex-col lg:flex-row bg-[#111111] rounded-3xl overflow-hidden border border-white/10 shadow-2xl" data-animate>
                     <div class="lg:w-5/12 relative min-h-[400px] lg:min-h-[600px] bg-cover bg-top bg-no-repeat" style="background-image: url('{{ asset('images/contact-hero.png') }}');" data-animate="left">
@@ -794,7 +800,7 @@
             </div>
         </section>
 
-        <footer class="bg-[#0a0a0a] text-gray-400 pt-16 pb-8 border-t border-white/5">
+        <footer class="bg-[#0a0a0a] text-gray-400 pt-16 pb-8 border-t border-white/5 overflow-hidden">
             <div class="container mx-auto px-4 md:px-8">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 mb-12">
                     <div class="space-y-6 md:col-span-2 lg:col-span-1" data-animate>
