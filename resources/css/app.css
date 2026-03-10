@@ -1,0 +1,22 @@
+@import './styles/fonts.css';
+@import 'tailwindcss' source(none);
+
+@source '../**/*.{js,ts,jsx,tsx,blade.php,php}';
+@source '../../js/**/*.{js,ts,jsx,tsx}';
+
+@import 'tw-animate-css';
+@import './styles/theme.css';
+
+/* Slick carousel equal height slides */
+.slick-track {
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+.slick-slide {
+  height: auto !important;
+}
+
+.slick-slide > div {
+  height: 100%;
+}
