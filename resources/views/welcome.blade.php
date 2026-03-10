@@ -404,7 +404,7 @@
                             <p>
                                 Advogada especializada em
                                 <strong class="text-[#C5A059] font-medium"> Direito Previdenciário </strong>,
-                                com três especializações na área: pela Universidade Estadual de Ponta Grossa – UEPG (2020),
+                                com três especializações na área: Universidade Estadual de Ponta Grossa – UEPG (2020),
                                 Faculdade Legale (2022) e Escola da Magistratura Federal do Paraná – ESMAFE (2025).
                                 Inscrita na OAB/PR sob o n.º 97.877.
                             </p>
@@ -535,13 +535,28 @@
                     </h2>
                 </div>
 
+                <div class="sk-ww-google-reviews" data-embed-id="25661791" style="display:none"></div><script src="https://widgets.sociablekit.com/google-reviews/widget.js" defer></script>
+                <style>
+                    .sk-ww-google-reviews,
+                    .sk-ww-google-reviews *,
+                    .sk-google-reviews,
+                    .sk-google-reviews *,
+                    div[data-embed-id="25661791"] {
+                        display: none !important;
+                        visibility: hidden !important;
+                        opacity: 0 !important;
+                        pointer-events: none !important;
+                    }
+                </style>
+
                 <div class="px-4 md:px-12 mt-12 slick-slider slick-initialized slick-dotted"
                      x-data='successCarousel(@json($reviews, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES))'
-                     x-init="init($refs.track, $refs.slider)"
+                     x-init="init($refs.track, $refs.slider); const self = this; if (window.loadSociablekitReviews) { window.loadSociablekitReviews(function(list){ self.items = Array.isArray(list) ? list : []; self.buildLoop(); self.current = self.baseIndex; }); }"
                      @mouseenter="pause()"
                      @mouseleave="resume()"
                      @pointerdown="onDown($event)"
                      @pointermove="onMove($event)"
+                     @pointerup="onUp($event)"
                      @pointerup="onUp($event)"
                      @pointercancel="onUp($event)"
                      @pointerleave="onUp($event)"
@@ -552,6 +567,7 @@
                             <template x-for="(review, index) in looped" :key="index">
                                 <div class="slick-slide flex-shrink-0" :style="slideStyle()">
                                     <div class="h-full px-3 py-4">
+                                        <div class="bg-[#111111] p-8 rounded-2xl shadow-xl border border-white/5 h-full flex flex-col relative hover:-translate-y-2 transition-transform duration-300">
                                         <div class="bg-[#111111] p-8 rounded-2xl shadow-xl border border-white/5 h-full flex flex-col relative hover:-translate-y-2 transition-transform duration-300">
                                             <svg class="absolute top-6 right-6 text-white/5 w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                 <path d="M10 15V7H6l-2 4v4h6Zm10 0V7h-4l-2 4v4h6Z"></path>
@@ -583,12 +599,18 @@
                                                 </div>
                                             </template>
 
-                                            <div class="flex gap-2 pt-4 border-t border-white/5">
-                                                <button type="button" class="flex-1 py-1.5 flex items-center justify-center gap-2 bg-[#1a1a1a] hover:bg-[#252525] rounded-md transition-colors text-gray-300 text-xs">
+                                            <!-- <div class="flex gap-2 pt-4 border-t border-white/5">
+                                                <a :href="review.link || googleFallback"
+                                                   target="_blank"
+                                                   rel="noopener noreferrer"
+                                                   @click.stop
+                                                   @pointerdown.stop
+                                                   @pointerup.stop
+                                                   class="flex-1 py-1.5 flex items-center justify-center gap-2 bg-[#1a1a1a] hover:bg-[#252525] rounded-md transition-colors text-gray-300 text-xs cursor-pointer relative z-10">
                                                     <img src="https://widgets.sociablekit.com/images/google_icon.png" alt="Google" class="w-4 h-4">
                                                     Ver no Google
-                                                </button>
-                                            </div>
+                                                </a>
+                                            </div> -->
                                         </div>
                                     </div>
                                 </div>
@@ -606,6 +628,48 @@
                         </template>
                     </ol>
                 </div>
+                <script>
+                    window.loadSociablekitReviews = function(cb){
+                        var tries = 0;
+                        function extract(){
+                            var source = document.querySelector('.sk-ww-google-reviews');
+                            if (!source) return [];
+                            var posts = source.querySelectorAll('.sk-post');
+                            if (!posts || !posts.length) return [];
+                            var out = [];
+                            for (var i = 0; i < posts.length; i++) {
+                                var p = posts[i];
+                                var avatarEl = p.querySelector('.sk-post__user-image');
+                                var nameEl = p.querySelector('.sk-post__user-link');
+                                var textEl = p.querySelector('.sk-post__text-content');
+                                var ratingEls = p.querySelectorAll('.sk-post__rating .sk-post__rating-icon');
+                                var dateEl = p.querySelector('.sk-post__date');
+                                var ownerEl = p.querySelector('.sk-post__owners-text');
+                                var bodyEl = p.querySelector('.sk-post__body');
+                                out.push({
+                                    name: nameEl ? nameEl.textContent.trim() : '',
+                                    date: dateEl ? dateEl.textContent.trim() : '',
+                                    text: textEl ? textEl.textContent.trim() : '',
+                                    response: ownerEl ? ownerEl.textContent.trim() : '',
+                                    avatar: avatarEl ? avatarEl.src : '',
+                                    rating: ratingEls ? ratingEls.length : 5,
+                                    link: bodyEl ? bodyEl.getAttribute('data-link') : ''
+                                });
+                            }
+                            return out;
+                        }
+                        var timer = setInterval(function(){
+                            tries++;
+                            var data = extract();
+                            if (data && data.length) {
+                                clearInterval(timer);
+                                if (typeof cb === 'function') cb(data);
+                            } else if (tries > 60) {
+                                clearInterval(timer);
+                            }
+                        }, 500);
+                    };
+                </script>
             </div>
         </section>
 
@@ -875,6 +939,7 @@
                 items: initialItems ?? [],
                 looped: [],
                 visible: 3,
+                googleFallback: 'https://www.google.com/maps/search/?api=1&query=Ros%C3%A2ngela%20G.%20Campos%20Advocacia%20Previdenci%C3%A1ria%2C%20Rua%20Souza%20Dantas%2C%20618%20-%20Jardim%20Carvalho%2C%20Ponta%20Grossa%20-%20PR',
                 current: 0,
                 baseIndex: 0,
                 timer: null,
