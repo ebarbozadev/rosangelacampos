@@ -163,26 +163,26 @@
                         </a>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 mt-10 pt-6 border-t border-white/10 text-center sm:text-left">
-                        <div>
+                    <div class="flex flex-wrap md:grid md:grid-cols-4 gap-4 md:gap-8 mt-10 pt-6 border-t border-white/10 text-center md:text-left justify-center md:justify-start">
+                        <div class="flex-1 min-w-[100px]">
                             <p class="text-[#C5A059] font-serif text-3xl font-bold mb-1">10+</p>
                             <p class="text-gray-500 text-xs font-bold tracking-wider uppercase leading-snug">
                                 Anos de
-                                <br>
+                                <br class="hidden md:block">
                                 Atuação
                             </p>
                         </div>
-                        <div>
-                            <p class="text-[#C5A059] font-serif text-3xl font-bold mb-1">Atendimento</p>
+                        <div class="flex-[2] min-w-[160px] md:col-span-2">
+                            <p class="text-[#C5A059] font-serif text-2xl lg:text-3xl font-bold mb-1">Atendimento</p>
                             <p class="text-gray-500 text-xs font-bold tracking-wider uppercase leading-snug">
                                 Humanizado
                             </p>
                         </div>
-                        <div>
+                        <div class="flex-1 min-w-[100px]">
                             <p class="text-[#C5A059] font-serif text-3xl font-bold mb-1">5,0</p>
                             <p class="text-gray-500 text-xs font-bold tracking-wider uppercase leading-snug">
                                 Nota no
-                                <br>
+                                <br class="hidden md:block">
                                 Google
                             </p>
                         </div>
