@@ -16,6 +16,7 @@
     <link rel="preload" as="image" href="{{ asset('images/hero-portrait.png') }}">
     @vite(['resources/css/app.css'])
     <style>
+        html { scroll-behavior: smooth; }
         @media (max-width: 767px) {
             [data-animate] { transform: translateY(20px); }
             [data-animate="up"] { transform: translateY(20px); }
@@ -1084,6 +1085,30 @@
             }, { threshold: 0.2 });
 
             document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+
+            function samePageHashAnchor(a) {
+                try {
+                    const url = new URL(a.href, location.href);
+                    return url.origin === location.origin && url.pathname === location.pathname && url.hash;
+                } catch (_) { return false; }
+            }
+            document.addEventListener('click', function(e) {
+                const a = e.target.closest('a[href]');
+                if (!a) return;
+                if (!samePageHashAnchor(a)) return;
+                const url = new URL(a.href, location.href);
+                const el = document.querySelector(url.hash);
+                if (!el) return;
+                e.preventDefault();
+                history.pushState(null, '', url.hash);
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, false);
+            if (location.hash) {
+                const el = document.querySelector(location.hash);
+                if (el) {
+                    setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
+                }
+            }
         });
     </script>
 </body>
