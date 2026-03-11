@@ -489,46 +489,6 @@
             </div>
         </section>
 
-        @php
-            $reviews = [
-                [
-                    'name' => 'Maria da Silva',
-                    'date' => '2 meses atrás',
-                    'text' => 'Dra. Rosângela foi um anjo em minha vida. Conseguiu minha aposentadoria rural que eu já tentava há anos e o INSS sempre negava. Profissional excelente!',
-                    'response' => 'Fico muito feliz em ter ajudado, Dona Maria! Sua aposentadoria é uma conquista merecida.',
-                    'avatar' => 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&h=200&fit=crop&crop=faces',
-                ],
-                [
-                    'name' => 'João Oliveira',
-                    'date' => '3 meses atrás',
-                    'text' => 'Atendimento impecável. Explicou tudo sobre o meu tempo de contribuição e conseguiu uma revisão que aumentou o valor do meu benefício. Recomendo de olhos fechados.',
-                    'response' => 'Obrigada pela confiança, Sr. João. O planejamento previdenciário faz toda a diferença!',
-                    'avatar' => 'https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=200&h=200&fit=crop&crop=faces',
-                ],
-                [
-                    'name' => 'Lúcia Santos',
-                    'date' => '1 mês atrás',
-                    'text' => 'Estava desesperada com meu auxílio doença cortado. A equipe foi muito rápida e conseguiu restabelecer meu benefício. Gratidão eterna!',
-                    'response' => 'Estamos aqui para lutar pelos seus direitos, Lúcia. Conte sempre conosco.',
-                    'avatar' => 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=200&h=200&fit=crop&crop=faces',
-                ],
-                [
-                    'name' => 'Antônio Carlos',
-                    'date' => '4 meses atrás',
-                    'text' => 'Profissionalismo e competência. O processo de BPC/LOAS para meu filho foi conduzido com muita seriedade e tivemos êxito. Obrigado Dra. Rosângela.',
-                    'response' => 'É uma honra poder auxiliar nessas causas tão importantes. Obrigado pelo carinho.',
-                    'avatar' => 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=faces',
-                ],
-                [
-                    'name' => 'Fernanda Lima',
-                    'date' => '5 meses atrás',
-                    'text' => 'Fiz meu planejamento previdenciário e descobri que poderia me aposentar muito melhor daqui a 6 meses. Se não fosse a consulta, teria pedido errado.',
-                    'response' => 'O planejamento é essencial para garantir o melhor futuro. Parabéns pela decisão, Fernanda!',
-                    'avatar' => 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&h=200&fit=crop&crop=faces',
-                ],
-            ];
-        @endphp
-
         <section id="depoimentos" class="py-24 bg-[#161618] border-t border-white/5 relative overflow-hidden">
             <div class="absolute top-0 left-0 w-64 h-64 bg-[#C5A059]/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></div>
             <div class="absolute bottom-0 right-0 w-96 h-96 bg-[#C5A059]/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 pointer-events-none" aria-hidden="true"></div>
@@ -557,13 +517,12 @@
                 </style>
 
                 <div class="px-4 md:px-12 mt-12 slick-slider slick-initialized slick-dotted"
-                     x-data='successCarousel(@json($reviews, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES))'
-                     x-init="init($refs.track, $refs.slider); const self = this; if (window.loadSociablekitReviews) { window.loadSociablekitReviews(function(list){ self.items = Array.isArray(list) ? list : []; self.buildLoop(); self.current = self.baseIndex; }); }"
+                     x-data='successCarousel([])'
+                     x-init="init($refs.track, $refs.slider); const comp = $data; if (window.loadSociablekitReviews) { window.loadSociablekitReviews((list)=>{ comp.items = Array.isArray(list) ? list : []; if (typeof comp.buildLoop === 'function') { comp.buildLoop(); } comp.current = comp.baseIndex; }); }"
                      @mouseenter="pause()"
                      @mouseleave="resume()"
                      @pointerdown="onDown($event)"
                      @pointermove="onMove($event)"
-                     @pointerup="onUp($event)"
                      @pointerup="onUp($event)"
                      @pointercancel="onUp($event)"
                      @pointerleave="onUp($event)"
@@ -574,8 +533,7 @@
                             <template x-for="(review, index) in looped" :key="index">
                                 <div class="slick-slide flex-shrink-0" :style="slideStyle()">
                                     <div class="h-full px-3 py-4">
-                                        <div class="bg-[#111111] p-8 rounded-2xl shadow-xl border border-white/5 h-full flex flex-col relative hover:-translate-y-2 transition-transform duration-300">
-                                        <div class="bg-[#111111] p-8 rounded-2xl shadow-xl border border-white/5 h-full flex flex-col relative hover:-translate-y-2 transition-transform duration-300">
+                                        <div class="bg-[#111111] p-8 rounded-2xl shadow-xl border border-white/5 h-[500px] flex flex-col relative hover:-translate-y-2 transition-transform duration-300">
                                             <svg class="absolute top-6 right-6 text-white/5 w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                 <path d="M10 15V7H6l-2 4v4h6Zm10 0V7h-4l-2 4v4h6Z"></path>
                                             </svg>
@@ -595,18 +553,17 @@
                                                 </div>
                                             </div>
 
-                                            <div class="text-gray-300 text-sm leading-relaxed mb-6 flex-grow">
+                                            <div class="text-gray-300 text-sm leading-relaxed mb-6 flex-grow overflow-auto flex justify-between" style="flex-direction: column;">
                                                 <p x-text="'&quot;' + review.text + '&quot;'"></p>
+                                                <template x-if="review.response">
+                                                    <div class="mt-4 bg-[#1a1a1a] p-4 rounded-lg border-l-2 border-[#C5A059]">
+                                                        <h5 class="text-xs font-bold text-white mb-1">Resposta do proprietário</h5>
+                                                        <p class="text-xs text-gray-400 leading-relaxed" x-text="review.response"></p>
+                                                    </div>
+                                                </template>
                                             </div>
 
-                                            <template x-if="review.response">
-                                                <div class="mt-auto bg-[#1a1a1a] p-4 rounded-lg border-l-2 border-[#C5A059] mb-4">
-                                                    <h5 class="text-xs font-bold text-white mb-1">Resposta do proprietário</h5>
-                                                    <p class="text-xs text-gray-400 leading-relaxed" x-text="review.response"></p>
-                                                </div>
-                                            </template>
-
-                                            <!-- <div class="flex gap-2 pt-4 border-t border-white/5">
+                                            <div class="flex gap-2 pt-4 border-t border-white/5">
                                                 <a :href="review.link || googleFallback"
                                                    target="_blank"
                                                    rel="noopener noreferrer"
@@ -617,7 +574,7 @@
                                                     <img src="https://widgets.sociablekit.com/images/google_icon.png" alt="Google" class="w-4 h-4">
                                                     Ver no Google
                                                 </a>
-                                            </div> -->
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -968,7 +925,7 @@
                 },
                 updateVisible() {
                     const w = window.innerWidth;
-                    this.visible = w >= 1024 ? 3 : w >= 640 ? 2 : 1;
+                    this.visible = w >= 1280 ? 3 : w >= 640 ? 2 : 1;
                     this.slideWidthPx = this.sliderEl ? this.sliderEl.getBoundingClientRect().width / this.visible : 0;
                     if (this.current > this.maxIndex()) {
                         this.current = this.maxIndex();
