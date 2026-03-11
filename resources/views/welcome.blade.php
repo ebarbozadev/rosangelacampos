@@ -1,19 +1,101 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Language" content="pt-BR">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="format-detection" content="telephone=no">
     <title>Rosângela G. Campos · Advocacia Previdenciária</title>
     <meta name="description" content="Especialista em Direito Previdenciário com atendimento online e presencial para todo o Brasil. Planejamento, recursos, revisões e defesa de benefícios negados pelo INSS.">
-    <meta property="og:title" content="Rosângela G. Campos Advocacia Previdenciária">
-    <meta property="og:description" content="Advogada dedicada exclusivamente ao Direito Previdenciário. Atendimento presencial em Ponta Grossa e online para o Brasil.">
-    <meta property="og:image" content="{{ url('/images/hero-portrait.png') }}">
+    <meta name="keywords" content="advocacia previdenciária, advogada INSS, aposentadoria, revisão de benefício, BPC LOAS, pensão por morte, auxílio doença, planejamento previdenciário, Ponta Grossa, Piraí do Sul, consultoria INSS online">
+    <meta name="author" content="Rosângela G. Campos Advocacia Previdenciária">
+    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+    <meta name="theme-color" content="#111111">
+    <meta name="application-name" content="Rosângela G. Campos">
+    <meta name="apple-mobile-web-app-title" content="Rosângela G. Campos">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="26x26" href="{{ asset('images/favicon-26.png') }}">
+    <link rel="icon" type="image/png" sizes="28x28" href="{{ asset('images/favicon-28.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/favicon-32.png') }}">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('images/favicon-48.png') }}">
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon-64.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/apple-touch-icon.png') }}">
+    <link rel="canonical" href="https://advrosangelagcampos.com.br/">
+    <link rel="alternate" href="https://advrosangelagcampos.com.br/" hreflang="pt-BR">
+
+    <meta property="og:locale" content="pt_BR">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:site_name" content="Rosângela G. Campos Advocacia Previdenciária">
+    <meta property="og:title" content="Rosângela G. Campos · Advocacia Previdenciária">
+    <meta property="og:description" content="Advogada dedicada exclusivamente ao Direito Previdenciário. Atendimento presencial em Ponta Grossa e online para o Brasil.">
+    <meta property="og:url" content="https://advrosangelagcampos.com.br/">
+    <meta property="og:image" content="https://advrosangelagcampos.com.br/images/hero-portrait.png">
+    <meta property="og:image:alt" content="Retrato da Dra. Rosângela G. Campos">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="canonical" href="{{ url()->current() }}">
+    <meta name="twitter:title" content="Rosângela G. Campos · Advocacia Previdenciária">
+    <meta name="twitter:description" content="Advogada dedicada exclusivamente ao Direito Previdenciário. Atendimento presencial em Ponta Grossa e online para o Brasil.">
+    <meta name="twitter:image" content="https://advrosangelagcampos.com.br/images/hero-portrait.png">
+    {{-- twitter:site pode ser definido quando o @handle estiver disponível --}}
+
+    <link rel="preconnect" href="https://advrosangelagcampos.com.br" crossorigin>
     <link rel="preload" as="image" href="{{ asset('images/logo.png') }}">
     <link rel="preload" as="image" href="{{ asset('images/hero-portrait.png') }}">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["Organization", "LegalService"],
+      "name": "Rosângela G. Campos Advocacia Previdenciária",
+      "url": "https://advrosangelagcampos.com.br/",
+      "logo": "https://advrosangelagcampos.com.br/images/logo.png",
+      "image": "https://advrosangelagcampos.com.br/images/hero-portrait.png",
+      "telephone": "+55 42 99960-9914",
+      "email": "rosangelagoesdecampos@gmail.com",
+      "priceRange": "R$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Souza Dantas, 618, Jardim Carvalho",
+        "addressLocality": "Ponta Grossa",
+        "addressRegion": "PR",
+        "postalCode": "84015-102",
+        "addressCountry": "BR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -25.0946,
+        "longitude": -50.162
+      },
+      "areaServed": "Brazil",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "12:00",
+          "description": "Atendimento mediante agendamento"
+        }
+      ],
+      "hasMap": "https://www.google.com/maps/place/Rua+Souza+Dantas,+618+-+Jardim+Carvalho,+Ponta+Grossa+-+PR"
+    }
+    </script>
     @vite(['resources/css/app.css'])
     <style>
         html { scroll-behavior: smooth; }
@@ -1070,3 +1152,5 @@
     </script>
 </body>
 </html>
+
+
