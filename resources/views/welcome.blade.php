@@ -49,7 +49,7 @@
 
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
+      "@@context": "https://schema.org",
       "@type": ["Organization", "LegalService"],
       "name": "Rosângela G. Campos Advocacia Previdenciária",
       "url": "https://advrosangelagcampos.com.br/",
