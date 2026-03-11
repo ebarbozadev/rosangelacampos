@@ -247,7 +247,13 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5 mt-12">
                     @foreach ($especialidades as $index => $item)
-                        <div class="group relative h-72 rounded-xl overflow-hidden shadow-2xl cursor-pointer bg-[#222224] border border-white/5" data-animate style="transition-delay: {{ 0.08 * $index }}s;">
+                        <a href="https://wa.me/5542999609914?text={{ rawurlencode('Olá doutora, tudo bem? Gostaria de falar sobre ' . $item['title'] . ', como funciona?') }}"
+                           target="_blank"
+                           rel="noopener"
+                           aria-label="Falar sobre {{ $item['title'] }} no WhatsApp"
+                           class="group relative h-72 rounded-xl overflow-hidden shadow-2xl cursor-pointer bg-[#222224] border border-white/5 block"
+                           data-animate
+                           style="transition-delay: {{ 0.08 * $index }}s;">
                             <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('{{ $item['img'] }}');"></div>
                             <div class="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/60 to-transparent opacity-90 group-hover:opacity-95 transition-opacity duration-300"></div>
                             <div class="absolute bottom-0 left-0 p-6 w-full">
@@ -264,7 +270,7 @@
                                     </p>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     @endforeach
                 </div>
             </div>
